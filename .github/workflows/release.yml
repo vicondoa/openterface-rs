@@ -90,7 +90,7 @@ jobs:
 
       - name: Install Nix
         if: steps.detect.outputs.should_release == 'true' && hashFiles('flake.nix') != ''
-        uses: cachix/install-nix-action@8aa03977d8d733052d78f4e008a241fd1dbf36b3
+        uses: cachix/install-nix-action@630ae543ea3a38a9a4166f03376c02c50f408342
         with:
           nix_path: nixpkgs=channel:nixos-unstable
 
@@ -252,7 +252,7 @@ jobs:
 
       - name: Install Nix (for hash computation)
         if: steps.detect.outputs.should_release == 'true'
-        uses: cachix/install-nix-action@ba0dd844c9180cbf77aa72a116d6fbc515d0e87b
+        uses: cachix/install-nix-action@630ae543ea3a38a9a4166f03376c02c50f408342
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
